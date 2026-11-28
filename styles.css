@@ -1263,6 +1263,10 @@ body {
   color:var(--red)
 }
 
+.rigging-stats-heading {
+  color:var(--green)
+}
+
 .stats-row {
   display:flex;
   align-items:center;
@@ -1296,3 +1300,9 @@ body {
   background:color-mix(in srgb,var(--accent) 16%,#111416);
   color:var(--text)
 }
+
+img.logo{object-fit:contain;background:transparent}
+
+
+.brand img.logo{width:50px;height:50px;flex:none}.brand img.hub-logo{width:28px;height:28px}
+

@@ -13,7 +13,7 @@
 <div class="app">
 <header class="top">
 <div class="brand">
-<div class="logo">V</div>VexLEDPlan</div>
+<img class="logo" src="VexTek_logo_2.2_small.png" alt="VexTek logo">VexLEDPlan<img class="logo hub-logo" src="hub_logo_square.jpg" alt="HUB logo"></div>
 <div class="project"><span id="projectName">Untitled wall</span> <small id="projectStatus">· not saved</small>
 </div>
 <div class="topright">
@@ -22,6 +22,7 @@
 <button class="btn primary" id="saveProjectBtn">Save project</button>
 <button class="btn" id="resetBtn">Reset</button>
 <button class="btn primary" id="exportBtn">Export ↗</button>
+<button class="btn" id="sheetExportBtn">Sheet Export</button>
 </div>
 </header>
 <div class="layout">
@@ -123,6 +124,7 @@
 <button class="tool" id="wallDetailsToggle" aria-pressed="false" aria-controls="wallDetailsPanel">Power Overall</button>
 <button class="tool" id="signalToggle" aria-pressed="false" aria-controls="wallDetailsPanel">Signal Overall</button>
 <button class="tool" id="statsToggle" aria-pressed="false" aria-controls="wallDetailsPanel">Cables</button>
+<button class="tool" id="riggingToggle" aria-pressed="false" aria-controls="wallDetailsPanel">Rigging</button>
 </div>
 <div class="boardwrap" id="boardwrap">
 <div class="board">
@@ -163,17 +165,33 @@
 </div>
 <div id="statsPanel" class="route-stats" hidden>
 <div class="total-card stats-card"><div class="stats-heading signal-stats-heading">Signal</div>
-<div class="stats-row"><span>Route starts</span><strong id="statsSignalStarts">0</strong></div>
+<div class="stats-row"><span>No. of routes</span><strong id="statsSignalStarts">0</strong></div>
 <div class="stats-row"><span>Short cables</span><strong id="statsSignalShort">0</strong></div>
 <div class="stats-row"><span>Long cables</span><strong id="statsSignalLong">0</strong></div>
 <div class="stats-row"><span>Starters</span><strong id="statsSignalStarters">0</strong></div></div>
 <div class="total-card stats-card"><div class="stats-heading power-stats-heading">Power</div>
-<div class="stats-row"><span>Route starts</span><strong id="statsPowerStarts">0</strong></div>
+<div class="stats-row"><span>No. of routes</span><strong id="statsPowerStarts">0</strong></div>
 <div class="stats-row"><span>Short cables</span><strong id="statsPowerShort">0</strong></div>
 <div class="stats-row"><span>Long cables</span><strong id="statsPowerLong">0</strong></div>
 <div class="stats-row"><span>Starters</span><strong id="statsPowerStarters">0</strong></div></div>
+<div class="total-card stats-card"><div class="stats-heading cabinet-stats-heading">Cabinets &amp; Racks</div>
+<div class="stats-row"><span>Cabinets</span><strong id="statsCabinetCount">0</strong></div>
+<div class="stats-row"><span>Racks</span><strong id="statsStorageRacks">0</strong></div></div>
 <p class="total-note">Long cables count vertical connections where either adjoining cabinet is rectangular. Starters: two per Signal route; shared Power ports use one starter at the first wall in the route.</p><p class="total-note" id="statsScope">Current wall</p>
-</div></div>
+</div>
+<div id="riggingPanel" class="route-stats" hidden>
+<div class="total-card stats-card"><div class="stats-heading rigging-stats-heading">Rigging</div>
+<div class="stats-row"><span>Rigging bars</span><strong id="statsRiggingBars">—</strong></div>
+<div class="stats-row"><span>Rigging slings</span><strong id="statsRiggingSlings">—</strong></div>
+<div class="stats-row"><span>Shackles</span><strong id="statsRiggingShackles">—</strong></div>
+<p class="total-note" id="statsRiggingNote">Rigging quantities are shown for hanging walls only.</p></div>
+<div class="total-card stats-card"><div class="stats-heading">Wall weight</div>
+<div class="stats-row"><span>Cabinet weight</span><strong id="riggingCabinetWeight">0 kg</strong></div>
+<div class="stats-row"><span>Rigging bar weight</span><strong id="riggingBarWeight">0 kg</strong></div>
+<div class="stats-row"><span>Total weight</span><strong id="riggingTotalWeight">0 kg</strong></div>
+<p class="total-note" id="riggingWeightNote">Calculated from cabinet count and workbook weight per cabinet.</p></div>
+</div>
+</div>
 </aside>
 </main>
 </div>
@@ -228,11 +246,19 @@
 </div>
 </section>
 </div>
+<div class="export-backdrop" id="sheetExportBackdrop">
+<section class="export-dialog sheet-export-dialog" role="dialog" aria-modal="true" aria-labelledby="sheetExportTitle">
+<h2 id="sheetExportTitle">Choose sheet language</h2>
+<p class="export-sub">Select the template for this export.</p>
+<div class="export-actions"><button class="btn" id="cancelSheetExport">Cancel</button><button class="btn" id="sheetExportEnglish">English</button><button class="btn primary" id="sheetExportHungarian">Hungarian</button></div>
+</section>
+</div>
 <script src="app-core.js" defer></script>
 <script src="app-stats.js" defer></script>
 <script src="app-routing.js" defer></script>
 <script src="app-ports.js" defer></script>
 <script src="app-interactions.js" defer></script>
 <script src="app-project.js" defer></script>
+<script src="app-sheet-export.js" defer></script>
 </body>
 </html>
