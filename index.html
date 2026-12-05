@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VexLEDPlan — LED wall planner</title>
+<title>VexLEDPlan 1.0 — LED wall planner</title>
 <link rel="stylesheet" href="styles.css">
 
 
@@ -117,7 +117,7 @@
 <button class="tool" id="togglePower" aria-pressed="true" style="color:var(--red)">Hide Power</button>
 <button class="tool" id="toggleSignal" aria-pressed="true" style="color:var(--blue)">Hide Signal</button>
 <div class="divider"></div>
-<button class="tool" id="wallMountToggle" role="switch" aria-checked="false" title="Cabinet row position">Hanging</button>
+<select class="tool mount-select" id="wallMountToggle" aria-label="Wall mount type" title="Cabinet row position"><option value="hanging">Hanging</option><option value="floor">Floor</option><option value="other">Other</option></select>
 <div class="toolspacer">
 </div>
 <button class="tool" id="fitBtn">Fit to view</button><div class="divider feature-toolbar-divider" aria-hidden="true"></div>
@@ -135,6 +135,7 @@
 <div class="toast" id="toast">
 </div>
 </div>
+<div class="port-bar-toggle-row" id="portBarToggleRow" hidden><button class="port-bar-toggle" id="portBarToggle" aria-expanded="true" aria-controls="signalPortBar" title="Collapse cable ports">▼</button></div>
 <section class="signal-port-bar" id="signalPortBar" aria-label="Cable output ports" hidden>
 <div class="port-mode-switch" role="group" aria-label="Port bank type"><button class="btn active" id="bottomSignalMode" aria-pressed="true">Signal</button><button class="btn" id="bottomPowerMode" aria-pressed="false">Power</button></div>
 <div id="signalPortContent">
@@ -154,6 +155,7 @@
 <div id="wallTotals" class="wall-totals"></div>
 <div id="signalSettings" class="signal-settings" hidden>
 <div class="signal-field"><label for="signalProcessor">Processor</label><select id="signalProcessor"><option value="Novastar H2">Novastar H2</option><option value="Novastar H5">Novastar H5</option><option value="Novastar H9">Novastar H9</option><option value="Novastar COEX MX30">Novastar COEX MX30</option></select></div>
+<div id="signalBackupSettings" class="signal-backup-settings" aria-label="Backup pairing by signal card"></div>
 <div class="total-card signal-capacity"><div class="total-label">Total available ports</div><span class="total-value" id="signalProcessorPorts">32</span><span class="total-unit">ports</span></div>
 <div class="signal-field"><label for="signalBitrate">Bitrate</label><select id="signalBitrate"><option value="8">8 bit</option><option value="10">10 bit</option><option value="16">16 bit</option></select></div>
 <div class="signal-field"><label for="signalRefreshRate">Refresh rate</label><select id="signalRefreshRate"><option value="24">24 Hz</option><option value="25">25 Hz</option><option value="30">30 Hz</option><option value="50" selected>50 Hz</option><option value="60">60 Hz</option><option value="100">100 Hz</option><option value="120">120 Hz</option></select></div>
