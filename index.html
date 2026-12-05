@@ -57,29 +57,12 @@
 <p class="hint" id="catalogStatus">Cabinet list is saved in this browser. Refresh after workbook changes.</p>
 </section>
 <section class="section">
-<div class="eyebrow">Draw a route</div>
-<div class="route-tools">
-<button class="route-btn active" data-mode="select" style="--accent:#c4ccd2">
-<span class="route-icon">↖</span>Select &amp; edit</button>
-<button class="route-btn" data-mode="power" style="--accent:var(--red)">
-<span class="route-icon">⌁</span>Power cable</button>
-<button class="route-btn" data-mode="signal" style="--accent:var(--blue)">
-<span class="route-icon">⌁</span>Signal cable</button>
-</div>
-<p class="hint" id="hint">Choose a cable, then click or drag across cabinet centers to trace the route. Enter finishes; Backspace undoes.</p>
-<button class="btn" id="finishBtn" style="width:100%;margin-top:11px" disabled>Finish route</button>
-<button class="btn" id="undoBtn" style="width:100%;margin-top:7px">Undo last route</button>
-</section>
-<section class="section">
-<div class="eyebrow">Routes <span id="routeCount">0</span>
-</div>
+<div class="routes-heading"><div class="eyebrow">Routes <span id="routeCount">0</span></div><button class="btn" id="undoBtn" type="button">Undo</button></div>
 <div class="route-list" id="routeList">
 </div>
 <div class="route-editor" id="routeEditor" hidden>
 <div class="eyebrow">Edit selected</div>
 <div class="edit-actions">
-<button class="btn" id="typePower">Set power</button>
-<button class="btn" id="typeSignal">Set signal</button>
 <button class="btn" id="reverseRoute">Reverse direction</button>
 <button class="btn" id="deleteRoute">Delete route</button>
 </div>
@@ -116,6 +99,7 @@
 <button class="tool active" id="selectTool" hidden>↖ &nbsp;Select</button><div class="divider" hidden></div><button class="tool" id="powerTool" style="color:var(--red)" hidden>— &nbsp;Power</button><button class="tool" id="signalTool" style="color:var(--blue)" hidden>— &nbsp;Signal</button><div class="divider"></div>
 <button class="tool" id="togglePower" aria-pressed="true" style="color:var(--red)">Hide Power</button>
 <button class="tool" id="toggleSignal" aria-pressed="true" style="color:var(--blue)">Hide Signal</button>
+<button class="btn finish-route-btn" id="finishBtn" disabled>Finish route</button>
 <div class="divider"></div>
 <select class="tool mount-select" id="wallMountToggle" aria-label="Wall mount type" title="Cabinet row position"><option value="hanging">Hanging</option><option value="floor">Floor</option><option value="other">Other</option></select>
 <div class="toolspacer">

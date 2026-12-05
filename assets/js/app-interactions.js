@@ -28,7 +28,7 @@ document.querySelectorAll('.route-btn').forEach(b=>b.classList.toggle('active',b
 $('#selectTool').classList.toggle('active',m==='select');
 $('#powerTool').classList.toggle('active',m==='power');
 $('#signalTool').classList.toggle('active',m==='signal');
-$('#hint').textContent=m==='select'?'Choose a cable, then click or drag across cabinet centers to trace the route. Enter finishes; Backspace undoes.':`Click or drag across panel centers to add ${m} route points. Enter finishes; Backspace undoes.`;
+if($('#hint'))$('#hint').textContent=m==='select'?'Choose a cable, then click or drag across cabinet centers to trace the route. Enter finishes; Backspace undoes.':`Click or drag across panel centers to add ${m} route points. Enter finishes; Backspace undoes.`;
 $('#emptyHint').textContent=m==='select'?'Select a cable type, then click or drag across cabinet centers to start a route':'Click or drag across cabinet centers · Enter finishes · Backspace undoes';
 $('#wallSvg').style.cursor=m==='select'?'default':'crosshair';
 render()}
@@ -90,14 +90,6 @@ let area=document.getElementById('boardwrap'),availableWidth=Math.max(1,area.cli
 $('#labelsBtn').onclick=()=>{labels=!labels;
 $('#labelsBtn').textContent=labels?'Hide cabinet labels':'Show cabinet labels';
 render()};
-$('#typePower').onclick=()=>{let r=routes.find(q=>q.id===selectedRoute);
-if(r){if(r.points.some(p=>tileUsedByOtherRoute(p,'power',r.id))){toast('A Power route already uses one or more of these cabinets');
-return}r.type='power';
-render()}};
-$('#typeSignal').onclick=()=>{let r=routes.find(q=>q.id===selectedRoute);
-if(r){if(r.points.some(p=>tileUsedByOtherRoute(p,'signal',r.id))){toast('A Signal route already uses one or more of these cabinets');
-return}r.type='signal';
-render()}};
 $('#reverseRoute').onclick=()=>{let r=routes.find(q=>q.id===selectedRoute);
 if(r){r.points.reverse();
 render()}};

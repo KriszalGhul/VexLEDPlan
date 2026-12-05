@@ -1276,6 +1276,16 @@ body {
   gap:12px
 }
 
+.routes-heading {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px
+}
+
+.routes-heading .eyebrow { margin-bottom:0 }
+.finish-route-btn { flex:none; height:30px; padding:0 10px; white-space:nowrap }
+
 .stats-card {
   padding:13px
 }
