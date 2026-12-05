@@ -1,0 +1,8 @@
+# Local-only captures and reference images are not part of the app release.
+local-reference/
+
+# Office creates these lock files while a workbook is open.
+~$*.xlsx
+
+.DS_Store
+Thumbs.db
