@@ -12,20 +12,22 @@ movedY++}else if(y===b.y){x+=sx;
 movedX++}else if((movedX+1)*dy<=(movedY+1)*dx){x+=sx;
 movedX++}else{y+=sy;
 movedY++}path.push({x,y})}return path}
-function tileUsedByOtherRoute(p,type,excludeId=null){return routes.some(r=>r.id!==excludeId&&r.type===type&&r.points.some(q=>q.x===p.x&&q.y===p.y))}function addRoutePoint(p){let last=draft.at(-1);
+function tileUsedByOtherRoute(p,type,excludeId=null){return routes.some(r=>r.id!==excludeId&&r.type===type&&r.points.some(q=>q.x===p.x&&q.y===p.y))}function routeTileKey(p){return `${p.x},${p.y}`}function addRoutePoint(p){let last=draft.at(-1);
 if(last?.x===p.x&&last?.y===p.y)return;
 if(tileUsedByOtherRoute(p,mode)){toast("This cabinet already has a "+mode+" route");
 pointerDrawing=false;
 return}if(draft.some(q=>q.x===p.x&&q.y===p.y)){toast("This cabinet is already in the route");
 pointerDrawing=false;
 return}draft.push(p);
-render()}function drawRouteTo(target){let start=draft.at(-1)||target,path=draft.length?cellsBetween(start,target):[target],changed=false;
-for(const p of path){if(tileUsedByOtherRoute(p,mode)){toast('This cabinet already has a '+mode+' route');
+render()}function drawRouteTo(target){let start=draft.at(-1)||target,path=draft.length?cellsBetween(start,target):[target],changed=false,occupied=new Set,draftCells=new Set(draft.map(routeTileKey));
+for(const route of routes)if(route.type===mode)for(const point of route.points)occupied.add(routeTileKey(point));
+for(const p of path){let key=routeTileKey(p);if(occupied.has(key)){toast('This cabinet already has a '+mode+' route');
 pointerDrawing=false;
-break}if(draft.some(q=>q.x===p.x&&q.y===p.y)){if(draft.at(-1)?.x===p.x&&draft.at(-1)?.y===p.y)continue;
+break}if(draftCells.has(key)){if(draft.at(-1)?.x===p.x&&draft.at(-1)?.y===p.y)continue;
 toast('This cabinet is already in the route');
 pointerDrawing=false;
 break}draft.push(p);
+draftCells.add(key);
 changed=true}if(changed)render()}
 function onPointPointerDown(e){if(e.button===1)return;
 if(mode==='signal'&&$('#threadFeaturesToggle')?.getAttribute('aria-pressed')==='true'&&!signalPortArmed){toast('Choose an available port in the bottom bar to start a signal route');

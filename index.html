@@ -126,6 +126,7 @@
 <div id="signalPortContent">
 <div class="signal-port-header"><div><strong>Signal ports</strong><span id="signalPortCardLabel">Card 1 of 2 · Ports 1–16</span></div><div class="signal-card-controls" id="signalCardButtons" role="group" aria-label="Processor output cards"></div></div>
 <div class="signal-ports-grid" id="signalPortsGrid"></div>
+<div id="wallProcessorPortOverview" class="wall-processor-port-overview" aria-label="Ports on all processors assigned to this wall"></div>
 <div class="signal-port-footer" id="signalPortFooter"></div>
 </div>
 <div id="powerPortContent" hidden>
@@ -140,7 +141,7 @@
 <div id="wallTotals" class="wall-totals"></div>
 <div id="processorSettings" class="signal-settings" hidden><button class="btn primary" id="addProcessorBtn" type="button">+ Add processor</button><div id="processorInventory" class="processor-inventory" aria-label="Project processors"></div></div>
 <div id="signalSummary" class="signal-settings" hidden>
-<div class="signal-field"><label for="screenProcessorSelect">Processor assigned to this screen</label><select id="screenProcessorSelect" aria-label="Processor assigned to this screen"></select></div><div class="signal-field"><label for="signalBitrate">Bitrate</label><select id="signalBitrate"><option value="8">8 bit</option><option value="10">10 bit</option><option value="16">16 bit</option></select></div>
+<div class="signal-field"><label for="screenProcessorSelect">Route through processor</label><select id="screenProcessorSelect" aria-label="Processor selected for signal routing"></select></div><div class="wall-processors-section"><div class="wall-processors-heading">Processors assigned to this wall</div><div id="wallProcessorAssignments" class="wall-processor-assignment-list"></div><div class="processor-add-row"><select class="backup-mode" id="availableWallProcessor" aria-label="Choose a project processor"></select><button class="btn" id="addProcessorToWallBtn" type="button">+ Add to wall</button></div></div><div class="processor-assignment-summary" id="screenProcessorInfo" aria-live="polite"></div><div class="signal-field"><label for="signalBitrate">Bitrate</label><select id="signalBitrate"><option value="8">8 bit</option><option value="10">10 bit</option><option value="16">16 bit</option></select></div>
 <div class="signal-field"><label for="signalRefreshRate">Refresh rate</label><select id="signalRefreshRate"><option value="24">24 Hz</option><option value="25">25 Hz</option><option value="30">30 Hz</option><option value="50" selected>50 Hz</option><option value="60">60 Hz</option><option value="100">100 Hz</option><option value="120">120 Hz</option></select></div>
 <div class="total-card signal-capacity"><div class="total-label">Maximum pixels per port</div><span class="total-value" id="signalMaxPixels">791,667</span><span class="total-unit">px</span></div>
 <div class="total-card signal-capacity"><div class="total-label">Recommended cabinets per port</div><span class="total-value" id="signalCabinetsPerPort">23</span><span class="total-unit" id="signalCabinetUnit">cabinets</span><p class="total-note" id="signalCabinetResolution">One cabinet below the port maximum.</p></div>

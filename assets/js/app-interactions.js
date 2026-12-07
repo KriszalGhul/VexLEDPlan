@@ -11,7 +11,7 @@ draft=[];
 powerPortArmed=false;
 setMode('select');
 return}let route={id:Date.now()+Math.random(),type:mode,points:[...draft]};
-if(mode==='signal'&&featureOn){route.portNumber=selectedSignalPort;
+if(mode==='signal'&&featureOn){route.portNumber=selectedSignalPort;route.processorId=activeProcessorId;
 completedPortRoute=true}if(mode==='power'&&featureOn&&bottomPortMode==='power'){route.powerPortNumber=selectedPowerPort;
 completedPortRoute=true}routes.push(route)}else if(draft.length)toast('Add at least one more point');
 draft=[];
@@ -85,8 +85,7 @@ toast('Routes cleared')};
 $('#minus').onclick=()=>zoom(scale-.1);
 $('#plus').onclick=()=>zoom(scale+.1);
 $('#zoomLabel').onclick=()=>zoom(1);
-$('#fitBtn').onclick=()=>{let {w,h}=systemView&&systemCanvasSize?systemCanvasSize:dims();
-let area=document.getElementById('boardwrap'),availableWidth=Math.max(1,area.clientWidth-48),availableHeight=Math.max(1,area.clientHeight-48);zoom(Math.min(1,availableWidth/(w+60),availableHeight/(h+60)))};
+function fitCanvasToView(){let {w,h}=systemView&&systemCanvasSize?systemCanvasSize:dims();let area=document.getElementById('boardwrap'),availableWidth=Math.max(1,area.clientWidth-48),availableHeight=Math.max(1,area.clientHeight-48);zoom(Math.min(1,availableWidth/(w+60),availableHeight/(h+60)))}$('#fitBtn').onclick=fitCanvasToView;
 $('#labelsBtn').onclick=()=>{labels=!labels;
 $('#labelsBtn').textContent=labels?'Hide cabinet labels':'Show cabinet labels';
 render()};
@@ -96,8 +95,12 @@ render()}};
 $('#deleteRoute').onclick=()=>{routes=routes.filter(q=>q.id!==selectedRoute);
 selectedRoute=null;
 render()};
-document.addEventListener('pointermove',moveRoutePoint);
+let pendingPointerEvent=null,pointerMoveFrame=0;
+function schedulePointerMove(e){if(!pointerDrawing&&!draggingPoint&&!panning)return;pendingPointerEvent=e;if(pointerMoveFrame)return;pointerMoveFrame=requestAnimationFrame(()=>{pointerMoveFrame=0;let event=pendingPointerEvent;pendingPointerEvent=null;if(event)moveRoutePoint(event)})}
+function flushPointerMove(){if(pointerMoveFrame)cancelAnimationFrame(pointerMoveFrame);pointerMoveFrame=0;let event=pendingPointerEvent;pendingPointerEvent=null;if(event)moveRoutePoint(event)}
+function clearPointerState(){draggingPoint=null;pointerDrawing=false;panning=null;document.body.style.cursor=panCursor}
+document.addEventListener('pointermove',schedulePointerMove);
 $('#boardwrap').addEventListener('pointerdown',beginPan);
 $('#boardwrap').addEventListener('wheel',handleCanvasWheel,{passive:false});
-document.addEventListener('pointerup',()=>{draggingPoint=null;pointerDrawing=false;panning=null;document.body.style.cursor=panCursor});
-document.addEventListener('pointercancel',()=>{draggingPoint=null;pointerDrawing=false;panning=null;document.body.style.cursor=panCursor});
+document.addEventListener('pointerup',()=>{flushPointerMove();clearPointerState()});
+document.addEventListener('pointercancel',()=>{pendingPointerEvent=null;if(pointerMoveFrame)cancelAnimationFrame(pointerMoveFrame);pointerMoveFrame=0;clearPointerState()});

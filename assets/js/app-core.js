@@ -6,11 +6,12 @@ const cabinetKey=c=>[c.manufacturer,c.pitch,c.width,c.height,c.pixelWidth,c.pixe
 function readCabinetCache(){try{let saved=JSON.parse(localStorage.getItem('linework.cabinetCatalog'));
 return Array.isArray(saved)&&saved.length?saved.map(c=>({...starterCatalog.find(d=>cabinetKey(d)===c.id),...c})):starterCatalog.map(c=>({...c,id:cabinetKey(c)}))}catch{return starterCatalog.map(c=>({...c,id:cabinetKey(c)}))}}let catalog=readCabinetCache(),cabinetId=catalog[0].id,activeCabinet=catalog[0],cols=8,rows=4,wallWidth=4000,wallHeight=4000,wallRows=[],cw=activeCabinet.width,ch=activeCabinet.height,pixelW=activeCabinet.pixelWidth,pixelH=activeCabinet.pixelHeight,scale=1,mode='select',routes=[],draft=[],labels=true,toastTimer,selectedRoute=null,draggingPoint=null,pointerDrawing=false,visibleFlows={power:true,signal:true},projectName='Untitled wall',pages=[],activePageId=null,signalProcessors=[],activeProcessorId=null,systemView=false,sideAssignments={left:"",center:"",right:""},selectedCanvasPageIds=[],systemCanvasSize=null,panning=null,panCursor="",wallMount='hanging',selectedSignalCard=1,selectedSignalPort=1,signalPortArmed=false,signalBackupModes={},signalCardSlots=(()=>{try{let saved=JSON.parse(localStorage.getItem('linework.processorCards'));return saved&&typeof saved==='object'?saved:{}}catch{return {}}})(),signalRecommendedCabinets=0,bottomPortMode="signal",selectedPowerPort=1,selectedPowerCard=1,powerPortArmed=false,portBarCollapsed=false;
 
-function buildWallRows(height){let family=catalog.filter(c=>c.manufacturer.toLowerCase()===activeCabinet.manufacturer.toLowerCase()&&c.pitch.toLowerCase()===activeCabinet.pitch.toLowerCase()&&c.width===cw&&c.pixelWidth===pixelW),best=Array(height+1).fill(null);
-best[0]=[];
-for(let h=1;h<=height;h++)for(const model of family){if(model.height>h||!best[h-model.height])continue;
-let candidate=[...best[h-model.height],model],cost=x=>[x.filter(c=>c.id!==activeCabinet.id).length,x.length],a=cost(candidate),b=best[h]?cost(best[h]):null;
-if(!b||a[0]<b[0]||(a[0]===b[0]&&a[1]<b[1]))best[h]=candidate}return best[height]?.sort((a,b)=>b.height-a.height)||null}
+function buildWallRows(height){let manufacturer=activeCabinet.manufacturer.toLowerCase(),pitch=activeCabinet.pitch.toLowerCase(),family=catalog.filter(c=>c.manufacturer.toLowerCase()===manufacturer&&c.pitch.toLowerCase()===pitch&&c.width===cw&&c.pixelWidth===pixelW),best=Array(height+1).fill(null);
+best[0]={models:[],alternateCount:0,rowCount:0};
+for(let h=1;h<=height;h++)for(const model of family){if(model.height>h)continue;let previous=best[h-model.height];if(!previous)continue;
+let alternateCount=previous.alternateCount+(model.id===activeCabinet.id?0:1),rowCount=previous.rowCount+1,current=best[h];
+if(!current||alternateCount<current.alternateCount||(alternateCount===current.alternateCount&&rowCount<current.rowCount))best[h]={models:[...previous.models,model],alternateCount,rowCount}}
+return best[height]?.models.sort((a,b)=>b.height-a.height)||null}
 function fitRoutesToWall(){if(!wallRows.length)return;
 routes=routes.map(r=>{let seen=new Set,points=[];for(const p of r.points){let q={x:Math.max(0,Math.min(cols-1,p.x)),y:Math.max(0,Math.min(rows-1,p.y))},key=`${q.x},${q.y}`;if(!seen.has(key)){seen.add(key);points.push(q)}}return {...r,points}}).filter(r=>r.points.length>=2);
 if(!routes.some(r=>r.id===selectedRoute))selectedRoute=null}
